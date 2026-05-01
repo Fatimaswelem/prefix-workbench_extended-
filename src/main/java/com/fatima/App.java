@@ -3,7 +3,6 @@ package com.fatima;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
-
 /**
  * Prefix Expression Workbench - Extended Version
  * Integrated with Semantic Guardrails and Expert-Level Design Considerations.
@@ -12,7 +11,7 @@ public class App {
     private static final int UI_WIDTH = 50;
     
     // PART III: Variable Shadowing/Redefinition & Scope Persistence
-    // Maintaining this set here allows the REPL to remember variables across lines. [cite: 184]
+    // Maintaining this set here allows the REPL to remember variables across lines.
     private static final Set<String> sessionVariables = new HashSet<>();
 
     public static void main(String[] args) {
@@ -52,13 +51,13 @@ public class App {
     }
 
     private static void runBatchTests() {
-        // Demonstrate Argument Count Validation [cite: 183]
+        // Demonstrate Argument Count Validation
         runDemo("Variadic Arguments Test", "(+ 10 20 30 40)");
 
         // Demonstrate Semantic Guard: Division by Zero
         runDemo("Semantic Error: Div by Zero", "(/ 10 0)");
 
-        // Demonstrate Keyword Reservation Error [cite: 213]
+        // Demonstrate Keyword Reservation Error
         runDemo("Keyword Reservation Test", "(let and 10)");
 
         // Demonstrate Integer Overflow Awareness (Max: 2,147,483,647)
@@ -73,7 +72,7 @@ public class App {
 
         try {
             // 1. Lexical Analysis (Scanner)
-            System.out.println("\n[1] SCANNER (Token Stream): [cite: 226]");
+            System.out.println("\n[1] SCANNER (Token Stream)");
             System.out.printf("%-18s | %-15s | %s%n", "TYPE", "LEXEME", "LITERAL");
             System.out.println("-".repeat(UI_WIDTH));
             
@@ -87,7 +86,7 @@ public class App {
             }
 
             // 2. Syntax & Semantic Analysis (Parser)
-            System.out.println("\n[2] PARSER (Visual AST Structure): [cite: 228]");
+            System.out.println("\n[2] PARSER (Visual AST Structure)");
             System.out.println("-".repeat(UI_WIDTH));
             
             // Passing sessionVariables ensures Part III: Variable Shadowing/Redefinition logic.
@@ -98,13 +97,13 @@ public class App {
                 System.out.println("(No expressions parsed)");
             } else {
                 for (Node node : astRootNodes) {
-                    // Pretty AST Printing [cite: 186]
+                    // Pretty AST Printing
                     node.prettyPrint("", true);
                 }
             }
 
         } catch (RuntimeException e) {
-            // Milestone 4: Fails gracefully on malformed input [cite: 230]
+            // Milestone 4: Fails gracefully on malformed input
             System.err.println("\n" + "!".repeat(UI_WIDTH));
             System.err.println(">>> FRONT-END ERROR: " + e.getMessage());
             System.err.println("!".repeat(UI_WIDTH));
